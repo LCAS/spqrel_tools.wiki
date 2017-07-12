@@ -7,7 +7,7 @@ It assumes the following:
 * Cross-compilation toolchain correctly installed: https://sites.google.com/a/dis.uniroma1.it/peppino/software-setup
 * Cross-compialtion toolchain for pepper is called `pepper`
 * SDK for C++ locally installed, toolchain names `linux64`
-* You need push access to the https://github.com/lcas/spqrel_launch repository
+* You need push access to the SPQReL deployment repository https://github.com/lcas/spqrel_launch
 * The following general dir structure (names may vary):
     ```
     <ROOT>
@@ -24,7 +24,7 @@ The `Makefile` uses a variable called `TOOLCHAIN` to set the toolchain to be use
 1. `make configure` (or `make configure TOOLCHAIN=linux64`): searches for all naoqi packages in the worktree and configures them with the toolchain
 1. `make build` (or `make build TOOLCHAIN=linux64`): searches for all naoqi packages in the worktree and configures them with the toolchain (cross-compiles)
 1. `make install` (or `make install TOOLCHAIN=linux64`): pulls the latest branch for this toolchain (`pepper`) from https://github.com/lcas/spqrel_launch and then installs everything in the install location (`install-<toolchain>/`) on top of the latest pull.
-1. `make push` will push the latest install to the repository 
+1. `make push` (or `make push TOOLCHAIN=linux64`) will push the latest install to the [deployment repository](https://github.com/lcas/spqrel_launch)
 
 ## On Pepper
 
