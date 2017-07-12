@@ -31,7 +31,7 @@ The `Makefile` uses a variable called `TOOLCHAIN` to set the toolchain to be use
 At the first time, the [deployment repository](https://github.com/lcas/spqrel_launch) needs to be cloned. A version of `git` should be installed in `~/.local/bin` which is in the `$PATH` by default (download from https://github.com/LCAS/spqrel_launch/raw/pepper/bin/git, via `wget https://github.com/LCAS/spqrel_launch/raw/pepper/bin/git` and put it into `~/.local/bin`)
 
 ```
-git clone --depth 1 -b pepper git://github.com/lcas/spqrel_launch.git
+git clone --depth 1 --recursive -b pepper git://github.com/lcas/spqrel_launch.git
 ```
 
 This creates a shallow clone (`--depth 1`) and only for the `pepper` branch, to save disk space
@@ -40,7 +40,16 @@ This contains a `setup.bash`, which should be sourced (`source ~/spqrel_launch/s
 
 In later updates, just run `git pull` in the cloned repository. 
 
-*Note: The `git` version on Pepper does not support `https` due to missing libraries on pepper. So, one cannot `push` from Pepper. 
+*Note: The `git` version on Pepper does not support `https` due to missing libraries on pepper. Only `git+ssh` is working.
+
+# Working in the SPQReL git tree
+
+The `spqrel_launch` tree contains the cross-compiled binaries in `lib/` and `bin/`, and under worktree it has all the other repositories checked out as submodules. Now, submodules are a bit of pain sometimes. Here's how we should use it.
+
+1. go to a submodule to work in it: `cd worktree/spqrel_toold`
+1. make sure it tracks `master` (or whatever branch you want): `git checkout master`
+1. work in this and commit changes whenever necessary
+
 
 
 
