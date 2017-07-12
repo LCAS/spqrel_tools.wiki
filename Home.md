@@ -46,7 +46,7 @@ In later updates, just run `git pull` in the cloned repository.
 
 The `spqrel_launch` tree contains the cross-compiled binaries in `lib/` and `bin/`, and under worktree it has all the other repositories checked out as submodules. Now, submodules are a bit of pain sometimes. Here's how we should use it.
 
-1. go to a submodule to work in it: `cd worktree/spqrel_toold`
+1. go to a submodule to work in it: `cd worktree/spqrel_tools`
 1. make sure it tracks `master` (or whatever branch you want): `git checkout master`
 1. work in this and commit changes whenever necessary
 
