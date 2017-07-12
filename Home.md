@@ -1,5 +1,6 @@
 # Deployment to Pepper
 
+## On compile machine (NOT Pepper)
 Use the [`spqrel_tools/Makefile`](https://github.com/LCAS/spqrel_tools/blob/master/Makefile) to manage this.
 
 It assumes the following:
@@ -24,6 +25,22 @@ The `Makefile` uses a variable called `TOOLCHAIN` to set the toolchain to be use
 1. `make build` (or `make configure TOOLCHAIN=linux64`): searches for all naoqi packages in the worktree and configures them with the toolchain (cross-compiles)
 1. `make install` (pulls the latest branch for this toolchain (`pepper`) from https://github.com/lcas/spqrel_launch and then installs everything in the install location (`install-<toolchain>/`) on top of the latest pull.
 1. `make push` will push the latest install to the repository 
+
+## On Pepper
+
+At the first time, the https://github.com/lcas/spqrel_launch needs to be cloned. a version of `git` is installed in `~/.local/bin` which is in the `$PATH` by default:
+
+```
+git clone --depth 1 -b pepper git://github.com/lcas/spqrel_launch.git
+```
+
+This creates a shallow clone (`--depth 1`) and only for the `pepper` branch, to save disk space
+
+This contains a `setup.bash`, which should be sourced (`source ~/spqrel_launch/setup.bash`)
+
+In later updates, just run `git pull` in the cloned repository. 
+
+*Note: The `git` version on Pepper does not support `https` due to missing libraries on pepper. So, one cannot `push` from Pepper. 
 
 
 
