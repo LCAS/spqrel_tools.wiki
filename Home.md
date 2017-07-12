@@ -22,8 +22,8 @@ The `Makefile` uses a variable called `TOOLCHAIN` to set the toolchain to be use
 
 1. `cd spqrel_tools` where the `Makefile` is located
 1. `make configure` (or `make configure TOOLCHAIN=linux64`): searches for all naoqi packages in the worktree and configures them with the toolchain
-1. `make build` (or `make configure TOOLCHAIN=linux64`): searches for all naoqi packages in the worktree and configures them with the toolchain (cross-compiles)
-1. `make install` (pulls the latest branch for this toolchain (`pepper`) from https://github.com/lcas/spqrel_launch and then installs everything in the install location (`install-<toolchain>/`) on top of the latest pull.
+1. `make build` (or `make build TOOLCHAIN=linux64`): searches for all naoqi packages in the worktree and configures them with the toolchain (cross-compiles)
+1. `make install` (or `make install TOOLCHAIN=linux64`): pulls the latest branch for this toolchain (`pepper`) from https://github.com/lcas/spqrel_launch and then installs everything in the install location (`install-<toolchain>/`) on top of the latest pull.
 1. `make push` will push the latest install to the repository 
 
 ## On Pepper
