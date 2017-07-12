@@ -28,7 +28,7 @@ The `Makefile` uses a variable called `TOOLCHAIN` to set the toolchain to be use
 
 ## On Pepper
 
-At the first time, the https://github.com/lcas/spqrel_launch needs to be cloned. a version of `git` is installed in `~/.local/bin` which is in the `$PATH` by default:
+At the first time, the [deployment repository](https://github.com/lcas/spqrel_launch) needs to be cloned. A version of `git` should be installed in `~/.local/bin` which is in the `$PATH` by default (download from https://github.com/LCAS/spqrel_launch/raw/pepper/bin/git, via `wget https://github.com/LCAS/spqrel_launch/raw/pepper/bin/git` and put it into `~/.local/bin`)
 
 ```
 git clone --depth 1 -b pepper git://github.com/lcas/spqrel_launch.git
