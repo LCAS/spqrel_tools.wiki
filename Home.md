@@ -19,6 +19,8 @@ It assumes the following:
 
 The `Makefile` uses a variable called `TOOLCHAIN` to set the toolchain to be used for everything. Here are the steps to deploy to Pepper, with the default `TOOLCHAIN=linux64`
 
+## Prepare and compile workspace
+
 To checkout the SPQReL system from scratch:
 
 1. checkout `spqrel_launch`: `git clone --recursive git@github.com:LCAS/spqrel_launch.git`. This will pull in all our repos as submodules into the `worktree/` directory. In order to always use the latest HEAD in those submodules, one has to go into each one of them and do `git checkout <BRANCH>` (usually master), followed by `git pull`. But this is only needed if you want to really work on that module. Most people only need to do this in `spqrel_tools` (see below).
@@ -26,10 +28,11 @@ To checkout the SPQReL system from scratch:
 1. simple run `make` if you want to build everything for `linux64` or run `make TOOLCHAIN=pepper` for a cross compilation target. (this will compile the PNP local stuff, configure all found qibuild projects and use `worktree/` as qi workspace for all of them.
 1. Follow this by `make install` to install the compiled binaries into `spqrel_launch/bin` and libraries into `spqrel_launch/lib`, respectively. If you cross-compiled for Pepper, these will be binaries that are ready to be deployed to pepper.
 
+## Set your development environment
 
-
-
-
+There are two setup scripts that set up the correct environment variables:
+* [`spqrel_launch/setup.bash`](https://github.com/LCAS/spqrel_tools/blob/master/setup.bash) is the main setup file. This needs to be loaded in Pepper and your local environment via `source spqrel_launch/setup.bash` in each shell you are using. It sets the `PATH` so that the binaries are found and also things like `LD_LIBRARY_PATH` and others. Check here: https://github.com/LCAS/spqrel_tools/blob/master/setup.bash
+* [`spqrel_launch/worktree/spqrel_tools/setup-dev.bash`](https://github.com/LCAS/spqrel_tools/blob/master/setup-dev.bash) is just a convenience script to set the variables for binaries and libraries that are part of the SDK. **Use this with care** (read: don't load in your `.bashrc`), and only in a shell of your development environment where you want to easily run binaries of the Linux SDK and so one. It can have side effects when compiling stuff, as it will give preference to libs and tools that are part of the SDK (e.g. the core PNP won't build any more when this is loaded!)
 
 
 # Deployment to Pepper
@@ -37,30 +40,18 @@ To checkout the SPQReL system from scratch:
 **BELOW IS QUITE OUTDATED AND ONLY PARTIALLY CORRECT**
 
 ## On compile machine (NOT Pepper)
-Use the [`spqrel_tools/Makefile`](https://github.com/LCAS/spqrel_tools/blob/master/Makefile) to manage this.
 
-It assumes the following:
-* Cross-compilation toolchain correctly installed: https://sites.google.com/a/dis.uniroma1.it/peppino/software-setup
-* Cross-compialtion toolchain for pepper is called `pepper`
-* SDK for C++ locally installed, toolchain names `linux64`
-* You need push access to the SPQReL deployment repository https://github.com/lcas/spqrel_launch
-* The following general dir structure (names may vary):
-    ```
-    <ROOT>
-      worktree/
-        PetriNetPlans/ (via git clone https://github.com/iocchi/PetriNetPlans.git)
-        spqrel_navigation/ (via git clone https://github.com/lcas/spqrel_navigation.git)
-        spqrel_tools/ (via git clone https://github.com/lcas/spqrel_tools.git)
-      install-<toolchain>/ (will be created as the install location by the Makefile)
-    ````
+See above, but this time we use `TOOLCHAIN=pepper` and make sure we work in the `pepper` branch of `spqrel_launch`. It is recommended to have a separate workspace where the `pepper` branch of `spqrel_launch` is checked out and always used to cross-compile for Pepper. Most of the instructions are variants of the above, so only shortly described.
 
-The `Makefile` uses a variable called `TOOLCHAIN` to set the toolchain to be used for everything. Here are the steps to deploy to Pepper, with the default `TOOLCHAIN=pepper`:
-
-1. `cd spqrel_tools` where the `Makefile` is located
-1. `make configure` (or `make configure TOOLCHAIN=linux64`): searches for all naoqi packages in the worktree and configures them with the toolchain
-1. `make build` (or `make build TOOLCHAIN=linux64`): searches for all naoqi packages in the worktree and configures them with the toolchain (cross-compiles)
-1. `make install` (or `make install TOOLCHAIN=linux64`): pulls the latest branch for this toolchain (`pepper`) from https://github.com/lcas/spqrel_launch and then installs everything in the install location (`install-<toolchain>/`) on top of the latest pull.
-1. `make push` (or `make push TOOLCHAIN=linux64`) will push the latest install to the [deployment repository](https://github.com/lcas/spqrel_launch)
+1. checkout `spqrel_launch`: `git clone --recursive -b pepper git@github.com:LCAS/spqrel_launch.git`. Checkout pepper branch
+1. `cd spqrel_launch/worktree/spqrel_tools/` to go into the module, run `git checkout master` and `git pull` to make sure you have the latest version. Do the same for *all* other submodules to make you really corss-compile the latest code.
+1. simple run `make TOOLCHAIN=pepper` 
+1. Follow this by `make install TOOLCHAIN=pepper`
+1. go to the top level of `spqrel_launch`
+1. `git status` should show the binaries and other things that have changed and show that you are on the `pepper` branch. If not, make sure you are by doing `git checkout pepper`.
+1. add all changes in `bin/` and `lib/` with `git add -A --ignore-removal bin lib`, you may also wan to commit other changes.
+1. `git commit -m "your message here"` all the new binaries
+1. `git push` to publish the new corss-compiled stuff
 
 ## On Pepper
 
@@ -74,17 +65,10 @@ This creates a shallow clone (`--depth 1`) and only for the `pepper` branch, to 
 
 This contains a `setup.bash`, which should be sourced (`source ~/spqrel_launch/setup.bash`)
 
-In later updates, just run `git pull` in the cloned repository. 
+In later updates, just run `git pull` in the cloned repository to get the latest changes pushed as described above.
 
 *Note: The `git` version on Pepper does not support `https` due to missing libraries on pepper. Only `git+ssh` is working.
 
-# Working in the SPQReL git tree
-
-The `spqrel_launch` tree contains the cross-compiled binaries in `lib/` and `bin/`, and under worktree it has all the other repositories checked out as submodules. Now, submodules are a bit of pain sometimes. Here's how we should use it.
-
-1. go to a submodule to work in it: `cd worktree/spqrel_tools`
-1. make sure it tracks `master` (or whatever branch you want): `git checkout master`
-1. work in this and commit changes whenever necessary
 
 
 # Installation protocol (more or less from scratch):
