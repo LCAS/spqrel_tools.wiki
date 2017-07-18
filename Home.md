@@ -76,7 +76,7 @@ The `spqrel_launch` tree contains the cross-compiled binaries in `lib/` and `bin
  cd spqrel_launch
  git submodule init
  git submodule update
- cd spqrel_tools
+ cd worktree/spqrel_tools
  git checkout master
  git pull
  cd ../spqrel_navigation/
