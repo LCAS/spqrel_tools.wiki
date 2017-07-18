@@ -37,8 +37,6 @@ There are two setup scripts that set up the correct environment variables:
 
 # Deployment to Pepper
 
-**BELOW IS QUITE OUTDATED AND ONLY PARTIALLY CORRECT**
-
 ## On compile machine (NOT Pepper)
 
 See above, but this time we use `TOOLCHAIN=pepper` and make sure we work in the `pepper` branch of `spqrel_launch`. It is recommended to have a separate workspace where the `pepper` branch of `spqrel_launch` is checked out and always used to cross-compile for Pepper. Most of the instructions are variants of the above, so only shortly described.
