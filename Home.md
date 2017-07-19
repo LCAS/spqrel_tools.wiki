@@ -71,6 +71,8 @@ In later updates, just run `git pull` in the cloned repository to get the latest
 
 # Installation protocol (more or less from scratch):
 
+**DON'T FOLLOW THIS TO THE LETTER, IT'S MORE A DUMP THAN ANYTHING ELSE**
+
 ```
  # prior to this install naoqi SDKs in /opt/naoqi is shown in https://sites.google.com/a/dis.uniroma1.it/peppino/software-setup
  qitoolchain create linux64 /opt/naoqi/naoqi-sdk-2.5.5.5-linux64/toolchain.xml
