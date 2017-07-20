@@ -67,7 +67,19 @@ In later updates, just run `git pull` in the cloned repository to get the latest
 
 *Note: The `git` version on Pepper does not support `https` due to missing libraries on pepper. Only `git+ssh` is working.
 
+# Launch the system
 
+We use our own [TMuLE - TMux Launch Engine](https://github.com/LCAS/spqrel_tools/blob/master/tmux/README.md) to control the system. Simple run
+
+`cd $SPQREL_HOME/worktree/spqrel_tools/tmux; tmux.py launch`
+
+which should fire up the default configuration file [`$SPQREL_HOME/worktree/spqrel_tools/tmux/spqrel-pepper-config.json`](https://github.com/LCAS/spqrel_tools/blob/master/tmux/spqrel-pepper-config.json}.
+
+Then look at the running session with `tmux a -t spqrel`. Use `Ctrl-b d` to detach from the session again, or `Ctrl-b w` to switch between different windows.
+
+Kill everything with `tmux.py kill`. 
+
+Make sure you read the [`README.md`](https://github.com/LCAS/spqrel_tools/blob/master/tmux/README.md)
 
 # Installation protocol (more or less from scratch):
 
