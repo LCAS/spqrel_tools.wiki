@@ -73,7 +73,7 @@ We use our own [TMuLE - TMux Launch Engine](https://github.com/LCAS/spqrel_tools
 
 `cd $SPQREL_HOME/worktree/spqrel_tools/tmux; tmux.py launch`
 
-which should fire up the default configuration file [`$SPQREL_HOME/worktree/spqrel_tools/tmux/spqrel-pepper-config.json`](https://github.com/LCAS/spqrel_tools/blob/master/tmux/spqrel-pepper-config.json}.
+which should fire up the default configuration file [`$SPQREL_HOME/worktree/spqrel_tools/tmux/spqrel-pepper-config.json`](https://github.com/LCAS/spqrel_tools/blob/master/tmux/spqrel-pepper-config.json).
 
 Then look at the running session with `tmux a -t spqrel`. Use `Ctrl-b d` to detach from the session again, or `Ctrl-b w` to switch between different windows.
 
