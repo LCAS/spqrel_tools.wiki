@@ -1,7 +1,7 @@
 # Development environment (linux64)
 It assumes the following:
 * Cross-compilation toolchain correctly installed: https://sites.google.com/a/dis.uniroma1.it/peppino/software-setup
-* Cross-compialtion toolchain for pepper is called `pepper`
+* Cross-compilation toolchain for pepper is called `pepper`
 * SDK for C++ locally installed, toolchain names `linux64`
 * You have installed qibuild, no need to configure a workspace (we'll come to that in a bit)
 * You need github configured with ssh-keys to have access to the repos.
