@@ -49,7 +49,7 @@ See above, but this time we use `TOOLCHAIN=pepper` and make sure we work in the 
 1. `git status` should show the binaries and other things that have changed and show that you are on the `pepper` branch. If not, make sure you are by doing `git checkout pepper`.
 1. add all changes in `bin/` and `lib/` with `git add -A --ignore-removal bin lib`, you may also wan to commit other changes.
 1. `git commit -m "your message here"` all the new binaries
-1. `git push` to publish the new corss-compiled stuff
+1. `git push` to publish the new cross-compiled stuff
 
 ## On Pepper
 
