@@ -1,3 +1,8 @@
+**OUTDATED: Consult `README.md` instead**
+
+---
+---
+
 # Development environment (linux64)
 It assumes the following:
 * Cross-compilation toolchain correctly installed: https://sites.google.com/a/dis.uniroma1.it/peppino/software-setup
